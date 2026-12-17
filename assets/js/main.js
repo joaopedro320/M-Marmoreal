@@ -45,7 +45,7 @@ form.addEventListener('submit', e => {
   e.preventDefault();
   if (!form.checkValidity()) return;
   const v = Object.fromEntries(new FormData(form));
-  const msg = `Olá, vim pelo site e quero um orçamento.\n\nNome: ${v.nome}\nWhatsApp: ${v.telefone}\nLocal da obra: ${v.local}\nPreciso de: ${v.peca}\nPedra: ${v.material}\nMomento da obra: ${v.momento}`;
+  const msg = `Olá, vim pelo site da marmoraria e gostaria de solicitar um orçamento.\n\nNome: ${v.nome}\nWhatsApp: ${v.telefone}\nLocal da obra: ${v.local}\nPreciso de: ${v.peca}\nPedra: ${v.material}\nMomento da obra: ${v.momento}`;
   const url = 'https://wa.me/5584996653779?text=' + encodeURIComponent(msg);
   track('generate_lead', { peca: v.peca, material: v.material });
   try { sessionStorage.setItem('wa', url); } catch (_) {}
